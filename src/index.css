@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 35% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 35% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 35% 12%;
+
+    /* Huff Life deep brand blue */
+    --primary: 216 78% 20%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Accent vivid brand blue */
+    --gold: 212 92% 48%;
+    --gold-light: 205 95% 62%;
+    --gold-dark: 218 85% 32%;
+    --gold-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 97%;
+    --secondary-foreground: 216 78% 20%;
+
+    --muted: 210 30% 95%;
+    --muted-foreground: 215 18% 42%;
+
+    --accent: 212 92% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 25% 90%;
+    --input: 215 25% 90%;
+    --ring: 212 92% 48%;
+
+    --radius: 1rem;
+
+    --gradient-gold: linear-gradient(
+      135deg,
+      hsl(205 95% 62%) 0%,
+      hsl(212 92% 48%) 50%,
+      hsl(218 85% 32%) 100%
+    );
+
+    --gradient-dark: linear-gradient(
+      140deg,
+      hsl(218 85% 14%) 0%,
+      hsl(216 78% 20%) 55%,
+      hsl(212 80% 28%) 100%
+    );
+
+    --gradient-overlay: linear-gradient(
+      180deg,
+      hsl(218 85% 14% / 0) 0%,
+      hsl(218 85% 14% / 0.75) 100%
+    );
+
+    --shadow-elegant: 0 24px 60px -24px hsl(216 78% 20% / 0.28);
+    --shadow-gold: 0 16px 40px -12px hsl(212 92% 48% / 0.45);
+    --shadow-soft: 0 6px 24px -10px hsl(216 50% 25% / 0.15);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .bg-gradient-dark {
+    background: var(--gradient-dark);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.8s var(--transition-smooth) both;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up,
+  .animate-float {
+    animation: none;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
